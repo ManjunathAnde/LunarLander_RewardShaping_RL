@@ -1,0 +1,18 @@
+# AI build docs: local only, never pushed
+CLAUDE.md
+blueprint.md
+BLUEPRINT.md
+PROGRESS.md
+EXPERIMENTS.md
+BUILD_LOG.md
+WORKFLOW_EXTRACT.md
+.claude/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Training outputs
+models/
+logs/
