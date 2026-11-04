@@ -16,3 +16,6 @@ __pycache__/
 # Training outputs
 models/
 logs/
+
+# Test clips from smoke models
+videos/smoke/
