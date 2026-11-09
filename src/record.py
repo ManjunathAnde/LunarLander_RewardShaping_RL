@@ -16,7 +16,7 @@ def parse_args():
     parser = argparse.ArgumentParser(description="Record one evaluation episode as a video.")
     parser.add_argument("--model", required=True)
     parser.add_argument("--seed", type=int, default=1000, help="which evaluation episode to record")
-    parser.add_argument("--smoke", action="store_true", help="save under videos/smoke/")
+    parser.add_argument("--smoke", action="store_true", help="save under videos/smoke/ instead of videos/runs/")
     return parser.parse_args()
 
 
@@ -26,7 +26,8 @@ def main():
     if not model_path.exists():
         sys.exit(f"No model at {model_path}")
 
-    folder = PROJECT_ROOT / "videos" / ("smoke" if args.smoke else "")
+    # Raw clips stay local; only README picks become GIFs in media/
+    folder = PROJECT_ROOT / "videos" / ("smoke" if args.smoke else "runs")
     prefix = f"{model_path.stem}_eval{args.seed}"
     # RecordVideo adds "-episode-0" to the name of the first episode it records
     video_path = folder / f"{prefix}-episode-0.mp4"

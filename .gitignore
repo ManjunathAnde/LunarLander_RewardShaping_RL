@@ -19,3 +19,6 @@ logs/
 
 # Test clips from smoke models
 videos/smoke/
+
+# All real recordings; README clips become GIFs in media/
+videos/runs/
