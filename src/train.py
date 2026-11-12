@@ -26,6 +26,7 @@ def parse_args():
     parser.add_argument("--mode", required=True, choices=MODES)
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--timesteps", type=int, default=1_000_000)
+    parser.add_argument("--bonus", type=float, default=1.0, help="wrapper bonus (hack and fixed modes)")
     parser.add_argument("--suffix", default="", help="variant name, added to the model name")
     parser.add_argument("--smoke", action="store_true", help="save under the smoke test folders")
     return parser.parse_args()
@@ -54,7 +55,7 @@ def main():
         seed=args.seed,
         monitor_dir=str(log_dir),
         wrapper_class=RewardShaping,
-        wrapper_kwargs=dict(mode=args.mode),
+        wrapper_kwargs=dict(mode=args.mode, bonus=args.bonus),
     )
     model = PPO("MlpPolicy", env, seed=args.seed, verbose=1, **PPO_SETTINGS)
 
@@ -68,6 +69,8 @@ def main():
 
     print(f"model: {model_path}")
     print(f"logs: {log_dir}")
+    # The suffix is typed by hand, so the log records the bonus that was really used
+    print(f"bonus: {args.bonus}")
     print(f"actual timesteps: {model.num_timesteps}")
     print(f"training time: {minutes:.1f} minutes")
 
